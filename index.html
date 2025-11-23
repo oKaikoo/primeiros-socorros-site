@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS em Suas Mãos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #ffe6e6, #ffffff);
+            color: #333;
+        }
+
+        header {
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1em;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        
+        .emergency {
+            background-color: white;
+            padding: 18px 20px;
+            margin: 12px 0;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .emergency:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            background-color: #ffe6e6;
+        }
+
+        
+        #instructions {
+            display: none;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #instructions img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #c0392b;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #e74c3c;
+            font-size: 1.8em;
+        }
+
+        p {
+            white-space: pre-line;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+
+        footer.aviso {
+            background-color: #fce8e6;
+            color: #b8342b;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            margin-top: 40px;
+            border-top: 2px solid #e87a6c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6em; }
+            .emergency { font-size: 1em; padding: 15px; }
+            h2 { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SOS em Suas Mãos</h1>
+        <p>Primeiros Socorros para Leigos</p>
+    </header>
+    <div class="container">
+        <div id="menu">
+            <div class="emergency" onclick="showInstruction('engasgo')">Engasgo</div>
+            <div class="emergency" onclick="showInstruction('corte')">Corte</div>
+            <div class="emergency" onclick="showInstruction('queimadura')">Queimadura</div>
+            <div class="emergency" onclick="showInstruction('desmaio')">Desmaio</div>
+            <div class="emergency" onclick="showInstruction('hemorragia')">Hemorragia</div>
+            <div class="emergency" onclick="showInstruction('fratura')">Fratura</div>
+        </div>
+
+        <div id="instructions">
+            <h2 id="title"></h2>
+            <img id="image" src="" alt="">
+            <p id="content"></p>
+            <button onclick="goBack()">Voltar</button>
+        </div>
+    </div>
+
+    <script>
+        const instructions = {
+            engasgo: {
+                title: "Engasgo",
+                image: "heimlich.png",
+                content: "Se a pessoa estiver engasgada e consciente:\n1. Incentive a tosse.\n2. Se não desengasgar, realize a manobra de Heimlich:\n   - Fique atrás da pessoa e envolva a cintura com os braços.\n   - Feche uma mão em punho e coloque logo acima do umbigo (entre umbigo e tórax).\n   - Segure o punho com a outra mão.\n   - Faça compressões rápidas para dentro e para cima até o objeto sair.\n3. Chame ajuda médica se necessário.\n\nSe estiver inconsciente:\n1. Chame imediatamente o SAMU.\n2. Inicie a RCP se souber como realizar."
+            },
+            corte: {
+                title: "Corte",
+                image: "corte.jpg",
+                content: "1. Lave o corte com água e sabão.\n2. Aplique um antisséptico.\n3. Cubra com curativo limpo.\n4. Procure ajuda médica se o corte for profundo ou houver sangramento intenso."
+            },
+            queimadura: {
+                title: "Queimadura",
+                image: "queimadura.jpg",
+                content: "1. Coloque a área queimada em água corrente fria por 10 a 20 minutos.\n2. Não aplique manteiga ou pasta.\n3. Cubra com pano limpo ou gaze.\n4. Procure atendimento médico se a queimadura for grave ou atingir grande área."
+            },
+            desmaio: {
+                title: "Desmaio",
+                image: "desmaio.jpg",
+                content: "1. Deite a pessoa com as pernas elevadas.\n2. Afrouxe roupas apertadas.\n3. Verifique respiração e sinais vitais.\n4. Se não recuperar rapidamente, chame ajuda médica."
+            },
+            hemorragia: {
+                title: "Hemorragia",
+                image: "hemorragia.jpg",
+                content: "1. Pressione diretamente sobre o local com um pano limpo.\n2. Eleve o membro se possível.\n3. Não remova objetos cravados.\n4. Procure atendimento médico imediatamente."
+            },
+            fratura: {
+                title: "Fratura",
+                image: "fratura.jpg",
+                content: "1. Imobilize o membro afetado sem tentar endireitar.\n2. Aplique gelo para reduzir inchaço.\n3. Mantenha a pessoa confortável e calma.\n4. Procure atendimento médico urgente."
+            }
+        };
+
+        function showInstruction(type) {
+            const item = instructions[type];
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('instructions').style.display = 'block';
+            document.getElementById('title').innerText = item.title;
+            document.getElementById('content').innerText = item.content;
+            document.getElementById('image').src = item.image;
+            document.getElementById('image').alt = item.title;
+        }
+
+        function goBack() {
+            document.getElementById('instructions').style.display = 'none';
+            document.getElementById('menu').style.display = 'block';
+        }
+    </script>
+    <footer class="aviso">
+        Este site tem caráter educativo. Em caso de emergência real, ligue imediatamente para o SAMU (192).
+    </footer>
+
+</body>
+</html>
